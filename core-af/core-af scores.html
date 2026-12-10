@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CORE-AF Score</title>
+  <link rel="icon" href="imgs/favicon.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#factors">Skip to factors</a>
+
+  <header class="banner">
+    <div class="wrap">
+      <img class="logo" src="imgs/logo-heart-ecg-gauge.png" alt="">
+      <div>
+        <h1>CORE-AF</h1>
+        <p class="tagline">Advanced clinical risk score for Atrial Fibrillation</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="entry" aria-labelledby="factors-heading">
+      <div class="factor-head">
+        <h2 id="factors-heading">CORE-AF</h2>
+      </div>
+      <div id="factors">
+        <noscript>
+          <p>This calculator needs JavaScript. It runs in this browser tab and does not send or store entries.</p>
+        </noscript>
+      </div>
+
+      <div class="factor-head section-break">
+        <h2 id="plus-heading">CORE-AF PLUS - ECG extension</h2>
+      </div>
+      <div id="plus-factors"></div>
+
+      <div id="clear-slot"></div>
+      <p class="composite-note"><strong>NOTE: Composite Failure includes hospitalization for Atrial Arrhythmia or Heart Failure, Ischemic or Hemorrhagic Stroke, All-cause Mortality, Cardioversion or Catheter Ablation occurring 45-365 days after discharge</strong></p>
+      <p class="disclaimer"><strong>Disclaimer: </strong>Intended to support clinical decision-making for patients hospitalized with atrial fibrillation. This tool does not diagnose, predict an individual patient's probability of treatment failure or recommend specific treatment. No patient information or entries are stored.</p>
+
+      <!--
+      <div class="factor-head section-break">
+        <h2 id="cha-heading">CHA<sub>2</sub>DS<sub>2</sub>-VASc</h2>
+      </div>
+      <div id="cha-factors"></div>
+      -->
+    </section>
+
+    <div class="score-column">
+
+    <section class="result" aria-labelledby="result-heading">
+      <h2 id="result-heading">CORE-AF Score</h2>
+      <p class="score-line low" id="score-line">
+        <span class="score" id="score">0</span>
+        <span class="score-slash" aria-hidden="true">/</span>
+        <span class="score" id="score-max">16</span>
+      </p>
+
+      <div class="result-panels">
+        <div class="panel category-panel">
+          <div class="panel-half">
+            <p class="panel-title">Risk Level</p>
+            <p class="risk-label low" id="risk-label">Low risk</p>
+          </div>
+          <div class="panel-half">
+            <p class="panel-title">Observed Composite Failure Rate</p>
+            <p class="risk-label low" id="failure-rate">24.1%</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <p class="panel-title" id="meter-label">Risk meter</p>
+          <div
+            class="gauge"
+            id="meter"
+            role="meter"
+            aria-labelledby="meter-label"
+            aria-valuemin="0"
+            aria-valuemax="16"
+            aria-valuenow="0"
+            aria-valuetext="Score 0 of 16, low risk."
+          >
+            <svg viewBox="0 0 200 124" aria-hidden="true">
+              <path class="arc-base" d="M 22 100 A 78 78 0 0 1 178 100"></path>
+              <path class="arc low is-current" data-category="low" d="M 22 100 A 78 78 0 0 1 31.21 63.23"></path>
+              <path class="arc intermediate" data-category="intermediate" d="M 31.21 63.23 A 78 78 0 0 1 50.52 39.71"></path>
+              <path class="arc high" data-category="high" d="M 50.52 39.71 A 78 78 0 0 1 77.36 25.36"></path>
+              <path class="arc very-high" data-category="very-high" d="M 77.36 25.36 A 78 78 0 0 1 178 100"></path>
+              <g id="needle" transform="rotate(-90 100 100)">
+                <line x1="100" y1="100" x2="100" y2="34"></line>
+                <circle cx="100" cy="100" r="4.5"></circle>
+              </g>
+              <text x="22" y="116" text-anchor="middle">0</text>
+              <text id="gauge-max" x="178" y="116" text-anchor="middle">16</text>
+            </svg>
+          </div>
+          <ul class="scale">
+            <li><span class="swatch low" aria-hidden="true"></span><span class="range">0-3</span><span>Low risk</span></li>
+            <li><span class="swatch intermediate" aria-hidden="true"></span><span class="range">4-5</span><span>Intermediate risk</span></li>
+            <li><span class="swatch high" aria-hidden="true"></span><span class="range">6-8</span><span>High risk</span></li>
+            <li><span class="swatch very-high" aria-hidden="true"></span><span class="range">>=9</span><span>Very high risk</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- <p class="formula">Risk Score = 4 (HF) + 3 (Stroke/TIA) + 2 (ICD) + CAD + Vascular disease + Valve disease + Pacemaker + Obesity + Cardioversion + Substance abuse</p> -->
+      <p class="sr-only" id="status" aria-live="polite">Score 0. Low risk.</p>
+    </section>
+
+    <section class="result plus-result" aria-labelledby="plus-result-heading">
+      <h2 id="plus-result-heading">CORE-AF PLUS Score <span class="result-kicker">(Antiarrhythmic Drug Treatment Effect)</span></h2>
+      <p class="score-line no-benefit" id="plus-score-line">
+        <span class="score" id="plus-score">0</span>
+        <span class="score-slash" aria-hidden="true">/</span>
+        <span class="score" id="plus-score-max">19</span>
+      </p>
+
+      <div class="result-panels">
+        <div class="panel plus-effect-panel">
+          <p class="panel-title">AAD Treatment Effect</p>
+          <p class="risk-label no-benefit" id="plus-effect">Unlikely to benefit</p>
+        </div>
+
+        <div class="panel">
+          <p class="panel-title" id="plus-meter-label">Treatment meter</p>
+          <div
+            class="gauge"
+            id="plus-meter"
+            role="meter"
+            aria-labelledby="plus-meter-label"
+            aria-valuemin="0"
+            aria-valuemax="19"
+            aria-valuenow="0"
+            aria-valuetext="Score 0 of 19, unlikely to benefit."
+          >
+            <svg viewBox="0 0 200 124" aria-hidden="true">
+              <path class="arc-base" d="M 22 100 A 78 78 0 0 1 178 100"></path>
+              <path class="arc no-benefit is-current" data-category="no-benefit" d="M 22 100 A 78 78 0 0 1 100 22"></path>
+              <path class="arc benefit" data-category="benefit" d="M 100 22 A 78 78 0 0 1 178 100"></path>
+              <g id="plus-needle" transform="rotate(-90 100 100)">
+                <line x1="100" y1="100" x2="100" y2="34"></line>
+                <circle cx="100" cy="100" r="4.5"></circle>
+              </g>
+              <text x="22" y="116" text-anchor="middle">0</text>
+              <text id="plus-gauge-max" x="178" y="116" text-anchor="middle">19</text>
+            </svg>
+          </div>
+          <ul class="scale">
+            <li><span class="swatch no-benefit" aria-hidden="true"></span><span class="range">&lt;6</span><span>Unlikely to benefit</span></li>
+            <li><span class="swatch benefit" aria-hidden="true"></span><span class="range">>=6</span><span>Likely to benefit</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="sr-only" id="plus-status" aria-live="polite">CORE-AF PLUS score 0 of 19. Unlikely to benefit.</p>
+    </section>
+
+    <!--
+    <section class="result cha-result" aria-labelledby="cha-result-heading">
+      <h2 id="cha-result-heading">CHA<sub>2</sub>DS<sub>2</sub>-VASc Score</h2>
+      <p class="score-line plain" id="cha-score-line">
+        <span class="score" id="cha-score">0</span>
+        <span class="score-slash" aria-hidden="true">/</span>
+        <span class="score" id="cha-max">9</span>
+      </p>
+      <p class="sr-only" id="cha-status" aria-live="polite">CHA2DS2-VASc score 0 of 9.</p>
+    </section>
+    -->
+
+    </div>
+
+  </main>
+
+  <!-- <section class="about" aria-labelledby="about-heading">
+    <div class="wrap">
+      <h2 id="about-heading">ABOUT</h2>
+      <p class="about-text">AF-CARE₂ is an interpretable, point-based clinical risk assessment tool designed to estimate 
+        the risk of medium-term clinical failure in patients with atrial fibrillation (AF).</p>
+      <p class="about-text">With a simple 0-16 point scoring system, AF-CARE₂ categorizes patients into low, intermediate, 
+        high and very high risk groups, supporting a more structured and individualized approach to clinical 
+        risk assessment.</p>
+    </div>
+  </section> -->
+
+  <!-- <footer>
+    <div class="wrap">
+      <p class="disclaimer"><strong> Disclaimer: </strong> For decision support only. This page does not diagnose, assign an individual failure rate or store patient entries.</p>
+    </div>
+  </footer> -->
+
+  <script src="app.js"></script>
+</body>
+</html>
