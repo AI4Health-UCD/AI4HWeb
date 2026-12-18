@@ -10,28 +10,30 @@ const MAX_SCORE = 16;
 const MAX_SCORE_PLUS = 19;
 // const CHA_MAX = 9;
 
-function entry(id, label, term, weight, hint) {
+function entry(id, label, term, weight, hint, domainLetter, domainName) {
   const factor = { id, label, term, weight };
   if (hint) factor.hint = hint;
+  if (domainLetter) factor.domainLetter = domainLetter;
+  if (domainName) factor.domainName = domainName;
   return factor;
 }
 
 const FACTORS = [
-  entry("stroke", "Prior stroke", "Prior stroke", 3),
-  entry("bmi", "BMI >24.8 kg/m²", "BMI", 1),
-  entry("cardioversion", "Prior cardioversion", "Cardioversion", 1),
-  entry("icd", "Implantable cardioverter-defibrillator (ICD)", "ICD", 2),
-  entry("pacemaker", "Pacemaker", "Pacemaker", 1),
-  entry("valve", "Valvular disease", "Valvular disease", 1),
-  entry("substance", "Substance abuse", "Substance abuse", 1),
-  entry("cad", "Coronary artery disease", "CAD", 1),
-  entry("vascular", "Vascular disease", "Vascular disease", 1),
-  entry("hf", "Heart failure", "HF", 4)
+  entry("stroke", "Prior stroke", "Prior stroke", 3, "", "C", "Cerebrovascular burden"),
+  entry("bmi", "BMI >24.8 kg/m²", "BMI", 1, "", "O", "Overweight/adiposity"),
+  entry("cardioversion", "Prior cardioversion", "Cardioversion", 1, "", "R", "Rhythm and electrical history"),
+  entry("icd", "Implantable cardioverter-defibrillator (ICD)", "ICD", 2, "", "R", "Rhythm and electrical history"),
+  entry("pacemaker", "Pacemaker", "Pacemaker", 1, "", "R", "Rhythm and electrical history"),
+  entry("valve", "Valvular disease", "Valvular disease", 1, "", "E", "Extracardiac and structural burden"),
+  entry("substance", "Substance abuse", "Substance abuse", 1, "", "E", "Extracardiac and structural burden"),
+  entry("cad", "Coronary artery disease", "CAD", 1, "", "A", "Atherosclerotic burden"),
+  entry("vascular", "Vascular disease", "Vascular disease", 1, "", "A", "Atherosclerotic burden"),
+  entry("hf", "Heart failure", "HF", 4, "", "F", "Failure substrate")
 ];
 
 const ECG_FACTORS = [
-  entry("qt", "QT >=400 ms", "QT", 1),
-  entry("rr", "Average RR >=800 ms", "RR", 2)
+  entry("qt", "QT ≥400 ms", "QT", 1, "", "", "Prolonged repolarization"),
+  entry("rr", "Average RR ≥800 ms", "RR", 2, "", "", "Slower ventricular rate")
 ];
 
 /*
@@ -211,7 +213,47 @@ function buildForm(id, factors) {
   form.id = id;
   form.autocomplete = "off";
   form.noValidate = true;
-  for (const factor of factors) form.appendChild(createFactorRow(factor));
+
+  let currentGroup = null;
+  let currentRows = null;
+  let currentKey = null;
+
+  for (const factor of factors) {
+    if (factor.domainName) {
+      const key = (factor.domainLetter || "") + "|" + factor.domainName;
+      if (key !== currentKey) {
+        currentKey = key;
+        currentGroup = document.createElement("div");
+        currentGroup.className = factor.domainLetter ? "domain-group" : "domain-group ecg-group";
+
+        const cell = document.createElement("div");
+        cell.className = "domain-cell";
+
+        if (factor.domainLetter) {
+          const badge = document.createElement("span");
+          badge.className = "domain-letter";
+          badge.textContent = factor.domainLetter;
+          cell.appendChild(badge);
+        }
+
+        const name = document.createElement("span");
+        name.className = "domain-name";
+        name.textContent = factor.domainName;
+        cell.appendChild(name);
+
+        currentRows = document.createElement("div");
+        currentRows.className = "domain-rows";
+
+        currentGroup.append(cell, currentRows);
+        form.appendChild(currentGroup);
+      }
+      currentRows.appendChild(createFactorRow(factor));
+    } else {
+      currentKey = null;
+      form.appendChild(createFactorRow(factor));
+    }
+  }
+
   form.addEventListener("change", update);
   return form;
 }
